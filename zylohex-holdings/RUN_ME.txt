@@ -1,0 +1,38 @@
+===========================================
+  ZYLOHEX HOLDINGS - HOW TO RUN
+===========================================
+
+EASIEST WAY (Windows)
+  1. Double-click  start.bat
+  2. Wait a few seconds for the server to start
+  3. Open http://localhost:5173 in your browser
+  4. Close the black window to stop the website
+
+EASIEST WAY (Mac)
+  1. Right-click  start.command  and choose Open (first time only)
+  2. Wait a few seconds for the server to start
+  3. Open http://localhost:5173 in your browser
+  4. Press Ctrl+C in the terminal to stop the website
+
+MANUAL WAY (any computer)
+  1. Install Node.js LTS from https://nodejs.org
+  2. Open a terminal in this folder
+  3. Run:  npm install     (one time only)
+  4. Run:  npm run dev
+  5. Open http://localhost:5173
+
+PRODUCTION BUILD (optional)
+  - Run:  npm run build     then   npm run preview
+  - Open http://localhost:4173
+  - The ready-made build is also in the "dist" folder;
+    host it on any static web server when you go live.
+
+TROUBLESHOOTING
+  - "vite: not found"        -> run  npm install  again
+  - Port 5173 already in use -> run  npm run dev -- --port 5174
+                               and open http://localhost:5174
+  - "npm: command not found" -> install Node.js from https://nodejs.org
+  - Blank page               -> wait 2-3 seconds, refresh
+
+NOTE: The website is a demonstration. All content is illustrative
+for the fictional ZyloHex Holdings. See docs/DESIGN.md for details.

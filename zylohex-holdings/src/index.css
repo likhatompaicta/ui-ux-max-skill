@@ -1,0 +1,162 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+    /* Core tokens. Full table in docs/DESIGN.md. */
+    --color-navy: #0a2f6b;
+    --color-navy-deep: #071f49;
+    --color-royal: #1f5fbf;
+    --color-electric: #2ea8ff;
+    --color-cyan: #5cceff;
+    --color-paper: #ffffff;
+    --color-light: #f4f7fa;
+    --color-mist: #d9e2ec;
+    --color-charcoal: #1f2937;
+    --color-slate: #64748b;
+    --color-success: #10b981;
+    --color-warning: #f59e0b;
+    --color-error: #ef4444;
+
+    --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    --duration-fast: 150ms;
+    --duration-base: 300ms;
+    --duration-slow: 500ms;
+    --duration-hero: 1200ms;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    /* Keep anchored sections clear of the fixed header. */
+    scroll-padding-top: 7.5rem;
+  }
+
+  body {
+    @apply bg-paper font-body text-charcoal antialiased;
+  }
+
+  ::selection {
+    background-color: var(--color-royal);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-royal);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Motion safety: every animation and transition is disabled for users
+     who request reduced motion. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+@layer components {
+  /* Keyboard users can jump straight to the main content. */
+  .skip-link {
+    @apply fixed left-4 top-4 z-[100] -translate-y-24 rounded-2 bg-navy px-4 py-2.5 text-sm font-semibold text-paper transition-transform duration-base;
+  }
+  .skip-link:focus-visible {
+    @apply translate-y-0;
+  }
+
+  /* Small brand overline label used above section headings. */
+  .overline-label {
+    @apply text-overline uppercase tracking-overline text-royal;
+  }
+
+  /* Fine brand rule, decorative. */
+  .brand-rule {
+    height: 1px;
+    background: linear-gradient(90deg, rgba(31, 95, 191, 0.85), rgba(42, 168, 255, 0.2));
+  }
+
+  /* Scroll reveal. Activation is handled by the Reveal component. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 700ms var(--ease-out-quart),
+      transform 700ms var(--ease-out-quart);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reveal {
+      opacity: 1;
+      transform: none;
+      transition: none;
+    }
+  }
+
+  /* Hero headline lines. Staggered via inline animation-delay. */
+  .hero-line {
+    display: block;
+  }
+}
+
+@layer utilities {
+  /* Decorative film grain for the hero, kept extremely subtle. */
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.05;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  }
+}
+
+@layer base {
+  /* Sector ticker: slow editorial marquee, paused on hover. */
+  @keyframes marquee {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+  .marquee-track {
+    animation: marquee 52s linear infinite;
+  }
+  @media (hover: hover) {
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+      animation: none;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+  }
+
+  /* Native disclosure widgets restyled to match the brand. */
+  details > summary {
+    list-style: none;
+    cursor: pointer;
+  }
+  details > summary::-webkit-details-marker {
+    display: none;
+  }
+}

@@ -1,0 +1,6 @@
+# ZyloHex Holdings. Placeholder robots file.
+# Sitemap URL is a placeholder; replace with the production sitemap before launch.
+User-agent: *
+Allow: /
+
+Sitemap: https://zylohex.example.com/sitemap.xml
